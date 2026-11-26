@@ -1,0 +1,61 @@
+import '../l10n/app_localizations.dart';
+import '../services/api_client.dart';
+
+String errorText(AppLocalizations l, Object error) {
+  if (error is! ApiException) return l.errorGeneric;
+  return switch (error.code) {
+    'INVALID_CREDENTIALS' => l.errorInvalidCredentials,
+    'TOO_MANY_ATTEMPTS' => l.errorTooManyAttempts(
+      ((error.retryAfterSeconds ?? 60) / 60).ceil(),
+    ),
+    'WRONG_CURRENT_PASSWORD' => l.errorWrongCurrentPassword,
+    'WEAK_PASSWORD' => l.errorWeakPassword,
+    'FORBIDDEN' => l.errorForbidden,
+    'UNAUTHORIZED' => l.errorSession,
+    'NETWORK' => l.errorNetwork,
+    'INVALID_DATE_RANGE' => l.errorDateRange,
+    'AMOUNT_EXCEEDS_BALANCE' => l.errorExceedsBalance,
+    'AMOUNT_EXCEEDS_PAYMENT' => l.errorExceedsPayment,
+    'NOT_REVERSIBLE' => l.errorNotReversible,
+    'REFUND_REFERENCE_REQUIRED' => l.errorRefundReference,
+    'PAYMENT_LINK_OPEN' => l.errorLinkOpen,
+    'GATEWAY_UNAVAILABLE' => l.errorGatewayUnavailable,
+    'GATEWAY_ERROR' => l.errorGateway,
+    'INVALID_PAYMENT_DATE' => l.errorPaymentDate,
+    'CHECK_IN_TOO_EARLY' => l.errorCheckInEarly,
+    'CHECK_IN_TOO_LATE' => l.errorCheckInLate,
+    'ROOM_STILL_OCCUPIED' => l.errorRoomStillOccupied,
+    'ROOM_NOT_CLEAN' => l.errorRoomNotClean,
+    'INVALID_EXTENSION' => l.errorInvalidExtension,
+    'CHARGE_CHANGED' => l.errorChargeChanged,
+    'ROOM_NOT_AVAILABLE' => l.errorRoomNotAvailable,
+    'ROOM_IN_MAINTENANCE' => l.errorRoomMaintenance,
+    'ROOM_UNAVAILABLE' => l.errorRoomUnavailable,
+    'INVALID_DATES' => l.errorInvalidDates,
+    'CHECK_IN_IN_PAST' => l.errorCheckInPast,
+    'CHECK_OUT_IN_PAST' => l.errorCheckOutPast,
+    'STAY_TOO_LONG' => l.errorStayTooLong,
+    'TOO_FAR_AHEAD' => l.errorTooFarAhead,
+    'INVALID_STATUS_CHANGE' => l.errorInvalidStatus,
+    'CURRENCY_LOCKED' => l.errorCurrencyLocked,
+    'ROOM_OCCUPIED' => l.errorRoomOccupied,
+    'BUSY' => l.errorBusy,
+    'GUEST_NOT_FOUND' => l.errorGuestNotFound,
+    'STALE_DATA' => l.errorStale,
+    'DUPLICATE_ROOM_NUMBER' => l.errorDuplicateRoom,
+    'DUPLICATE_ROOM_TYPE' => l.errorDuplicateRoomType,
+    'DUPLICATE_USERNAME' => l.errorDuplicateUsername,
+    'ROOM_TYPE_UNAVAILABLE' => l.errorRoomTypeUnavailable,
+    'ROOM_INACTIVE' => l.errorRoomInactive,
+    'CURRENCY_CHANGED' => l.errorCurrencyChanged,
+    'CURRENCY_DECIMALS_LOCKED' => l.errorCurrencyDecimals,
+    'INVALID_PHONE' => l.invalidPhone,
+    'INVALID_NATIONALITY' => l.errorInvalidNationality,
+    'CANNOT_CHANGE_OWN_ACCESS' => l.errorOwnAccess,
+    'VALIDATION_FAILED' => l.errorValidation,
+    'NOT_FOUND' => l.errorNotFound,
+    _ => l.errorGeneric,
+  };
+}
+
+String? errorCode(Object error) => error is ApiException ? error.code : null;

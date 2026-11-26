@@ -1,0 +1,874 @@
+{
+  "@@locale": "en",
+  "appTitle": "Guest",
+  "tagline": "Be Our Guest",
+  "username": "Username",
+  "password": "Password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "otherLanguage": "العربية",
+  "required": "This field is required",
+  "changePassword": "Change password",
+  "currentPassword": "Current password",
+  "newPassword": "New password",
+  "confirmPassword": "Confirm new password",
+  "passwordMismatch": "The passwords do not match",
+  "passwordChanged": "Password changed",
+  "save": "Save",
+  "cancel": "Cancel",
+  "retry": "Try again",
+  "navDashboard": "Dashboard",
+  "navRooms": "Rooms",
+  "navReservations": "Reservations",
+  "navGuests": "Guests",
+  "navPayments": "Payments",
+  "navReports": "Reports",
+  "navSettings": "Settings",
+  "roleAdmin": "Admin",
+  "roleReceptionist": "Receptionist",
+  "roleViewer": "Viewer",
+  "errorInvalidCredentials": "Wrong username or password.",
+  "errorTooManyAttempts": "Too many failed attempts. Try again in about {minutes} min.",
+  "@errorTooManyAttempts": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "errorWrongCurrentPassword": "The current password is wrong.",
+  "errorWeakPassword": "Use at least 8 characters. The limit is 72 characters, or 36 in Arabic.",
+  "errorForbidden": "You are not allowed to do this.",
+  "errorSession": "Sign in to continue.",
+  "errorNetwork": "Cannot reach the server.",
+  "errorGeneric": "Something went wrong. Try again.",
+  "add": "Add",
+  "edit": "Edit",
+  "close": "Close",
+  "confirm": "Confirm",
+  "active": "Active",
+  "inactive": "Inactive",
+  "actions": "Actions",
+  "all": "All",
+  "optional": "{field} (optional)",
+  "@optional": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "nameEnglish": "Name (English)",
+  "nameArabic": "Arabic name",
+  "saved": "Saved",
+  "invalidNumber": "Enter a valid number",
+  "invalidAmount": "Enter a valid amount",
+  "capacityRange": "Enter a number from 1 to 50",
+  "invalidPhone": "Enter a valid phone number",
+  "invalidEmail": "Enter a valid email address",
+  "invalidCountry": "Enter a two-letter country code, such as SA or JO",
+  "invalidUsername": "At least 3 characters: English letters, digits, dot, dash or underscore",
+  "roomNumber": "Room number",
+  "roomType": "Room type",
+  "roomTypes": "Room types",
+  "capacity": "Capacity",
+  "nightlyRate": "Nightly rate",
+  "condition": "Room condition",
+  "description": "Description",
+  "addRoom": "Add room",
+  "editRoom": "Edit room",
+  "addRoomType": "Add room type",
+  "editRoomType": "Edit room type",
+  "statusClean": "Clean",
+  "statusDirty": "Dirty",
+  "statusMaintenance": "Maintenance",
+  "markClean": "Mark clean",
+  "markDirty": "Mark dirty",
+  "startMaintenance": "Put under maintenance",
+  "endMaintenance": "End maintenance (needs cleaning)",
+  "confirmMaintenance": "Put room {room} under maintenance?",
+  "@confirmMaintenance": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "showInactive": "Show deactivated rooms",
+  "noRooms": "No rooms found.",
+  "noRoomTypes": "Add a room type first, then add rooms.",
+  "confirmDeactivateRoom": "Deactivate room {room}? It is kept, and can be activated again.",
+  "@confirmDeactivateRoom": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "searchGuests": "Search by name or phone",
+  "addGuest": "Add guest",
+  "editGuest": "Edit guest",
+  "guestProfile": "Guest profile",
+  "fullName": "Full name",
+  "phone": "Phone number",
+  "email": "Email",
+  "nationality": "Nationality code",
+  "idType": "Identification type",
+  "idNumber": "Identification number",
+  "notes": "Notes",
+  "idNational": "National ID",
+  "idResidence": "Residence permit",
+  "idPassport": "Passport",
+  "idOther": "Other",
+  "none": "None",
+  "noGuests": "No guests found.",
+  "pageInfo": "{from}–{to} of {total}",
+  "@pageInfo": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
+  "hotelTab": "Hotel",
+  "usersTab": "Users",
+  "hotelNameEn": "Hotel name (English)",
+  "hotelNameAr": "Arabic hotel name",
+  "currency": "Currency",
+  "timeZone": "Time zone",
+  "confirmCurrency": "Change the currency from {from} to {to}? Existing room rates keep the same numbers. They are not converted.",
+  "@confirmCurrency": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "addUser": "Add user",
+  "editUser": "Edit user",
+  "role": "Role",
+  "resetPassword": "Reset password",
+  "resetPasswordFor": "Reset the password for {user}. They will be signed out.",
+  "@resetPasswordFor": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmUserAccess": "Change access for {user}? They will be signed out.",
+  "@confirmUserAccess": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "you": "You",
+  "errorStale": "Someone else changed this. Close, reload and try again.",
+  "errorDuplicateRoom": "A room with this number already exists.",
+  "errorDuplicateRoomType": "A room type with this name already exists.",
+  "errorDuplicateUsername": "This username is taken.",
+  "errorRoomTypeUnavailable": "Choose an active room type.",
+  "errorRoomInactive": "This room is deactivated.",
+  "errorCurrencyChanged": "The currency has changed. Close, reload and try again.",
+  "errorCurrencyDecimals": "Rooms already have rates, so the new currency must use the same number of decimal places.",
+  "errorInvalidNationality": "Unknown country code.",
+  "errorOwnAccess": "Another admin must change your role or deactivate you.",
+  "errorValidation": "Check the details and try again.",
+  "errorNotFound": "This record was not found.",
+  "reload": "Reload",
+  "roomList": "Room list",
+  "availability": "Availability",
+  "date": "Date",
+  "checkIn": "Check-in",
+  "checkOut": "Check-out",
+  "occupancy": "Occupancy",
+  "occVacant": "Vacant",
+  "occReserved": "Reserved",
+  "occOccupied": "Occupied",
+  "sumAvailable": "Available: {count}",
+  "@sumAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sumReserved": "Reserved: {count}",
+  "@sumReserved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sumOccupied": "Occupied: {count}",
+  "@sumOccupied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sumMaintenance": "Under maintenance: {count}",
+  "@sumMaintenance": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sumDirty": "Dirty: {count}",
+  "@sumDirty": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "conditionNote": "Room condition is the current one, whatever date you choose.",
+  "overdueStay": "Past check-out date",
+  "overdueArrival": "Arrival overdue",
+  "booking": "Booking",
+  "newReservation": "New reservation",
+  "editReservation": "Edit reservation",
+  "reservation": "Reservation",
+  "reservationNumber": "Number",
+  "guest": "Guest",
+  "room": "Room",
+  "nights": "Nights",
+  "total": "Total",
+  "status": "Status",
+  "resReserved": "Reserved",
+  "resCheckedIn": "Checked in",
+  "resCheckedOut": "Checked out",
+  "resCancelled": "Cancelled",
+  "searchReservations": "Search by number, guest or phone",
+  "noReservations": "No reservations found.",
+  "stepDates": "1. Dates",
+  "stepRoom": "2. Room",
+  "stepGuest": "3. Guest",
+  "stepConfirm": "4. Confirm",
+  "chooseDate": "Choose a date",
+  "showRooms": "Show available rooms",
+  "noAvailableRooms": "No rooms are available for these dates.",
+  "currentRoom": "Current room",
+  "searchGuestToBook": "Search for a guest by name or phone",
+  "newGuest": "New guest",
+  "changeGuest": "Change guest",
+  "agreedRate": "Agreed nightly rate",
+  "stayTotal": "Nights: {nights} × {rate} = {total}",
+  "@stayTotal": {
+    "placeholders": {
+      "nights": {
+        "type": "int"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmReservation": "Confirm reservation",
+  "saveChanges": "Save changes",
+  "confirmBooking": "Book room {room} for {guest}, {from} to {to}, total {total}?",
+  "@confirmBooking": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      },
+      "guest": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmChanges": "Save changes: room {room} for {guest}, {from} to {to}, total {total}?",
+  "@confirmChanges": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      },
+      "guest": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "reservationSaved": "Reservation {number} saved",
+  "@reservationSaved": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelReservation": "Cancel reservation",
+  "keepReservation": "Keep reservation",
+  "cancelExplain": "Cancel reservation {number}? The room becomes available. The reservation stays in the history.",
+  "@cancelExplain": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelReason": "Reason, for example no-show",
+  "cancelledBy": "Cancelled by",
+  "createdBy": "Created by",
+  "history": "Reservation history",
+  "historyFor": "Reservations for {guest}",
+  "@historyFor": {
+    "placeholders": {
+      "guest": {
+        "type": "String"
+      }
+    }
+  },
+  "showingFirst": "Showing the latest {shown} of {total}",
+  "@showingFirst": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "affectedBookings": "These bookings are for this room. Move or cancel them:",
+  "andMore": "And {count} more",
+  "@andMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorRoomNotAvailable": "The room is already booked for some of these nights. Choose another room.",
+  "errorRoomMaintenance": "This room is under maintenance. Choose another room.",
+  "errorRoomUnavailable": "This room cannot be booked. Choose another room.",
+  "errorInvalidDates": "Check-out must be after check-in.",
+  "errorCheckInPast": "The check-in date has passed.",
+  "errorCheckOutPast": "The check-out date must be after today.",
+  "errorStayTooLong": "A stay is limited to 365 nights.",
+  "errorTooFarAhead": "Bookings open two years ahead.",
+  "errorInvalidStatus": "This reservation can no longer be changed. Reload.",
+  "errorCurrencyLocked": "The currency cannot change once there are reservations.",
+  "errorRoomOccupied": "A guest is checked into this room.",
+  "errorBusy": "Another change was in progress. Try again.",
+  "errorGuestNotFound": "Choose a guest.",
+  "checkInAction": "Check in",
+  "checkOutAction": "Check out",
+  "extendStay": "Extend stay",
+  "checkInQuestion": "Check in {guest} to room {room}?",
+  "@checkInQuestion": {
+    "placeholders": {
+      "guest": {
+        "type": "String"
+      },
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "lateArrivalNote": "Late arrival: nights are still charged from {date}. To waive missed nights, close this and change the check-in date first.",
+  "@lateArrivalNote": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInTooEarly": "Check-in opens on {date}. To check in sooner, change the dates first.",
+  "@checkInTooEarly": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInTooLate": "This stay has ended. Change the dates or cancel the reservation.",
+  "newCheckOut": "New check-out date",
+  "extendNote": "Extra nights are charged at the agreed rate of {rate}.",
+  "@extendNote": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "newTotal": "New total: {total}",
+  "@newTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "bookedNights": "Booked nights",
+  "chargedNights": "Nights charged",
+  "finalCharge": "Final accommodation charge",
+  "earlyNote": "Early departure: only the nights stayed are charged, at least one.",
+  "overdueNote": "This stay is past its check-out date. The extra nights are NOT in this charge. To charge them, close this and extend the stay first.",
+  "confirmCheckOut": "Confirm check-out",
+  "checkedInDone": "{guest} is checked in to room {room}",
+  "@checkedInDone": {
+    "placeholders": {
+      "guest": {
+        "type": "String"
+      },
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "checkedOutDone": "Checked out of room {room}. Mark it clean after housekeeping.",
+  "@checkedOutDone": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "extendedDone": "The stay now ends on {date}",
+  "@extendedDone": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "checkedInAt": "Checked in",
+  "checkedOutAt": "Checked out",
+  "bookedTotal": "Booked total",
+  "errorCheckInEarly": "The check-in date has not arrived. Change the dates first.",
+  "errorCheckInLate": "This stay has ended. Change the dates or cancel it.",
+  "errorRoomStillOccupied": "The previous guest has not checked out of this room.",
+  "errorRoomNotClean": "The room must be marked clean first (Rooms screen).",
+  "errorInvalidExtension": "Choose a date after the current check-out, and not in the past.",
+  "errorChargeChanged": "The amount has changed. Check it and confirm again.",
+  "paymentsFor": "Payments · {number}",
+  "@paymentsFor": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "charge": "Charge",
+  "paid": "Paid",
+  "balanceDue": "Outstanding balance",
+  "refundDue": "Refund due to guest",
+  "openPayments": "Payments",
+  "recordPayment": "Record payment",
+  "payOnline": "Pay online",
+  "amount": "Amount",
+  "paymentMethod": "Payment method",
+  "methodCash": "Cash",
+  "methodCard": "Card",
+  "methodBank": "Bank transfer",
+  "methodOther": "Other",
+  "paymentDate": "Payment date",
+  "paymentReference": "Reference",
+  "amountAboveZero": "Enter an amount above zero",
+  "amountTooHigh": "The most allowed is {max}",
+  "@amountTooHigh": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPayment": "Record {amount} received by {method}?",
+  "@confirmPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "typePayment": "Payment",
+  "typeReversal": "Reversal",
+  "typeRefund": "Refund",
+  "noPayments": "No payments yet.",
+  "recordedBy": "Recorded by {name}",
+  "@recordedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reverse": "Reverse",
+  "reversePayment": "Reverse payment",
+  "reverseExplain": "Use this only if {amount} was recorded by mistake and was never received. Both entries stay in the history.",
+  "@reverseExplain": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reason": "Reason",
+  "refundAction": "Refund",
+  "recordRefund": "Record refund",
+  "refundExplain": "This only records a refund. GUEST does not send any money.",
+  "refundOnlineExplain": "First refund the money in the {provider} portal, then record it here with the portal's refund reference.",
+  "@refundOnlineExplain": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "refundDone": "I have already returned this money to the guest",
+  "mustConfirm": "Confirm this first",
+  "onlineProvider": "Payment gateway",
+  "createLink": "Create payment link",
+  "noGateway": "No online gateway is available. Check Settings, Online payments.",
+  "testMode": "TEST MODE: no real money",
+  "liveMode": "LIVE: real money",
+  "waitingPayment": "Waiting for payment of {amount} via {provider}",
+  "@waitingPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "scanToPay": "The guest can scan this code, or pay in a browser.",
+  "openInBrowser": "Open in browser",
+  "copyLink": "Copy link",
+  "linkCopied": "Link copied",
+  "checkNow": "Check now",
+  "cancelLink": "Cancel link",
+  "cancelLinkQuestion": "Cancel this payment link?",
+  "cancelLinkMyFatoorah": "MyFatoorah links cannot be switched off from here. The guest may still be able to pay it. Ask them not to.",
+  "stillPayable": "A {provider} link for {amount} is closed here but may still be paid. If it is, the money is recorded.",
+  "@stillPayable": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "needsReview": "CHECK THIS: {provider} reports a payment that does not match the link for {amount}. Nothing was recorded. Check the gateway portal.",
+  "@needsReview": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "linkFailed": "The last {provider} link could not be created.",
+  "@linkFailed": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "onlinePaymentsTab": "Online payments",
+  "gatewayReady": "Ready",
+  "gatewayNotConfigured": "Not set up on the server. Add its keys to the .env file.",
+  "gatewayCurrency": "Not available for the hotel's currency.",
+  "gatewayOff": "Switched off",
+  "dateFrom": "From",
+  "dateTo": "To",
+  "clearDates": "Clear dates",
+  "totalReceived": "Received: {amount}",
+  "@totalReceived": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "totalRefunded": "Refunded: {amount}",
+  "@totalRefunded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "totalReversed": "Reversed (never received): {amount}",
+  "@totalReversed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paidSoFar": "Paid so far",
+  "acceptBalance": "Check out with {amount} still unpaid",
+  "@acceptBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "checkOutRefund": "After check-out, {amount} is due back to the guest.",
+  "@checkOutRefund": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "errorExceedsBalance": "The amount is more than the outstanding balance.",
+  "errorExceedsPayment": "The amount is more than what is left of this payment.",
+  "errorNotReversible": "This payment cannot be reversed. Use a refund.",
+  "errorRefundReference": "Enter the refund reference from the gateway portal.",
+  "errorLinkOpen": "A payment link is open for this reservation. Cancel it first (Payments).",
+  "errorGatewayUnavailable": "This payment gateway is not available.",
+  "errorGateway": "The payment gateway did not accept the request. Check its settings and try again.",
+  "errorPaymentDate": "The payment date must be within the past year.",
+  "entryType": "Type",
+  "todayAt": "Today at the hotel: {date}",
+  "@todayAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cardArrivals": "Arrivals today",
+  "cardDepartures": "Departures today",
+  "cardOccupied": "Occupied rooms",
+  "cardAvailable": "Available rooms",
+  "cardMaintenance": "Under maintenance",
+  "cardDirty": "Need cleaning",
+  "arrivalsDetail": "Still to arrive: {pending} · Arrived: {done}",
+  "@arrivalsDetail": {
+    "placeholders": {
+      "pending": {
+        "type": "int"
+      },
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "departuresDetail": "Still to leave: {pending} · Left: {done}",
+  "@departuresDetail": {
+    "placeholders": {
+      "pending": {
+        "type": "int"
+      },
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "readyNow": "Clean and ready now: {count}",
+  "@readyNow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ofRooms": "Out of {total} rooms",
+  "@ofRooms": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "attention": "Needs attention",
+  "overdueArrivalsCount": "Overdue arrivals: {count}",
+  "@overdueArrivalsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overdueStaysCount": "Past check-out date: {count}",
+  "@overdueStaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "linksReviewCount": "Online payments to check: {count}",
+  "@linksReviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activeCount": "Active reservations: {count}",
+  "@activeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upcomingCount": "Upcoming reservations: {count}",
+  "@upcomingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listUpcoming": "Next arrivals",
+  "listRecent": "Recently booked",
+  "money": "The folio",
+  "presetToday": "Today",
+  "presetMonth": "This month",
+  "presetLastMonth": "Last month",
+  "revenueTitle": "Revenue from completed stays",
+  "revenueNote": "Final charges of stays checked out in these dates, whether paid or not.",
+  "revenueDetail": "Stays: {stays} · Nights: {nights}",
+  "@revenueDetail": {
+    "placeholders": {
+      "stays": {
+        "type": "int"
+      },
+      "nights": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentsTitle": "Payments received",
+  "paymentsNote": "Money that moved in these dates, whatever the stay's state. Net = received − refunds − reversed entries.",
+  "received": "Received",
+  "refunded": "Refunded",
+  "reversed": "Reversed entries",
+  "netPayments": "Net",
+  "balancesTitle": "Balances right now",
+  "balancesNote": "Not affected by the dates. These amounts are never subtracted from each other.",
+  "owedCheckedOut": "Owed by guests who left",
+  "owedInHouse": "Unpaid by guests staying now",
+  "unpaidUpcoming": "Unpaid on future bookings (not yet owed)",
+  "refundsDueTotal": "Refunds due to guests",
+  "reservationsCount": "Reservations: {count}",
+  "@reservationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tabSummary": "Summary",
+  "tabStays": "Completed stays",
+  "tabBalances": "Open balances",
+  "byMethod": "Payments by method",
+  "byDay": "By day",
+  "revenueColumn": "Revenue",
+  "netColumn": "Net payments",
+  "nothingInRange": "Nothing in these dates.",
+  "noOpenBalances": "Every account is settled.",
+  "balance": "Balance",
+  "errorDateRange": "Choose a range of up to 366 days.",
+  "frontDesk": "Front desk",
+  "greetMorning": "Good morning,",
+  "greetAfternoon": "Good afternoon,",
+  "greetEvening": "Good evening,",
+  "greetAny": "Hello,",
+  "welcomeBack": "welcome\u00a0back.",
+  "occupancyTonight": "Occupancy now",
+  "keyRack": "The key rack",
+  "keyRackNote": "Every room at a glance",
+  "keyRackEmpty": "No rooms yet. Each room will hang its key here.",
+  "keyOccupied": "Occupied",
+  "keyReady": "Ready",
+  "keyReserved": "Reserved",
+  "keyDirty": "Clean me",
+  "keyMaintenance": "Fixing",
+  "onTheDesk": "On the desk",
+  "moneyNote": "Money, kept simple",
+  "quietArrivals": "The lobby is quiet",
+  "quietArrivalsNote": "No one is arriving today.",
+  "quietDepartures": "No check-outs today",
+  "quietDeparturesNote": "Nobody is due to leave.",
+  "quietUpcoming": "Nothing on the horizon",
+  "quietUpcomingNote": "Future bookings will appear here.",
+  "quietRecent": "No bookings yet",
+  "quietRecentNote": "New reservations land here.",
+  "nightsCount": "{count, plural, =1{1 night} other{{count} nights}}",
+  "bookedMinutesAgo": "{count, plural, =0{Booked just now} other{Booked {count} min ago}}",
+  "bookedHoursAgo": "{count, plural, =1{Booked 1 hour ago} other{Booked {count} hours ago}}",
+  "bookedDaysAgo": "{count, plural, =1{Booked yesterday} other{Booked {count} days ago}}",
+  "@nightsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@bookedMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@bookedHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@bookedDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

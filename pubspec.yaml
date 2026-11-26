@@ -1,0 +1,81 @@
+name: guest_dashboard
+description: "GUEST hotel management: admin dashboard."
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  provider: ^6.1.5+1
+  http: ^1.6.0
+  shared_preferences: ^2.5.5
+  intl: ^0.20.2
+  flutter_localizations:
+    sdk: flutter
+  qr_flutter: ^4.1.0
+  url_launcher: ^6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+
+  generate: true
+  uses-material-design: true
+  # Bundled so that nothing is fetched from the internet. See fonts/README.md.
+  fonts:
+    - family: Fraunces
+      fonts:
+        - asset: fonts/Fraunces-Regular.ttf
+        - asset: fonts/Fraunces-Medium.ttf
+          weight: 500
+        - asset: fonts/Fraunces-SemiBold.ttf
+          weight: 600
+        - asset: fonts/Fraunces-Italic.ttf
+          style: italic
+    - family: Manrope
+      fonts:
+        - asset: fonts/Manrope-Regular.ttf
+        - asset: fonts/Manrope-Medium.ttf
+          weight: 500
+        - asset: fonts/Manrope-SemiBold.ttf
+          weight: 600
+        - asset: fonts/Manrope-Bold.ttf
+          weight: 700
+    - family: ReadexPro
+      fonts:
+        - asset: fonts/ReadexPro-Regular.ttf
+        - asset: fonts/ReadexPro-Medium.ttf
+          weight: 500
+        - asset: fonts/ReadexPro-SemiBold.ttf
+          weight: 600
+        - asset: fonts/ReadexPro-Bold.ttf
+          weight: 700
+    - family: Roboto
+      fonts:
+        - asset: fonts/Roboto-Regular.ttf
+        - asset: fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: fonts/Roboto-Bold.ttf
+          weight: 700
+    - family: NotoSans
+      fonts:
+        - asset: fonts/NotoSans-Regular.ttf
+    - family: NotoSansSymbols
+      fonts:
+        - asset: fonts/NotoSansSymbols-Regular.ttf
+    - family: NotoSansArabic
+      fonts:
+        - asset: fonts/NotoSansArabic-Regular.ttf
+        - asset: fonts/NotoSansArabic-Bold.ttf
+          weight: 700
+
+
