@@ -53,13 +53,20 @@ neutral and the booking's dates are shown.
 
 ## Screens
 
-Rooms (room list, room types and availability), Reservations (book, edit, cancel, check in, extend, check out), Guests (with
-reservation history) and Settings (hotel details and users). Payments lists all money received and
-returned; a reservation's payments (including online links and QR codes) open from its details.
-Gateways are switched on under Settings. The Dashboard shows today at the
-hotel (money only for users with the reports permission), and Reports shows revenue, payments and
-balances. Additions (staff) adds items to an in-house guest's bill, and guests use a separate
-booking app after signing in.
+What each role sees follows its permissions.
+
+- **Dashboard:** today at the hotel, the key rack, and online bookings awaiting approval. Money appears
+  only for users with the reports permission.
+- **Additions** (receptionist, employee, manager): in-house rooms; add or void bill items.
+- **Rooms:** room list, room types and availability.
+- **Reservations:** book, edit, cancel, approve or reject online bookings, check in, extend, check out.
+- **Guests:** profiles with reservation history.
+- **Payments:** all money received and returned; a reservation's payments (online links and QR codes
+  included) open from its details. Gateways are switched on under Settings.
+- **Reports:** revenue (room nights plus extras), payments by method and day, open balances.
+- **Settings:** hotel details and users, with roles Manager, Receptionist, Employee and Viewer.
+- **Guest app** (`screens/portal/`): a separate, mobile-first app for the GUEST role, with sign-up,
+  Book and My stays.
 
 ## Build
 
