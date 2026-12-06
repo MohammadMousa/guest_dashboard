@@ -3,13 +3,34 @@
 Flutter web app for hotel staff, in Arabic and English. The backend is in `../guest`,
 and its README explains how to run the whole system.
 
-![The dashboard in English: greeting, occupancy, today's figures and the key rack](docs/screenshots/dashboard-en.png)
+**Watch the demo:** [![Guest demo video](https://img.youtube.com/vi/psd69Ijl9YU/maxresdefault.jpg)](https://youtu.be/psd69Ijl9YU)
+
+![The manager's dashboard in English: occupancy, today's figures and the key rack](docs/screenshots/dashboard-en.png)
 
 In Arabic the whole app mirrors from right to left, and the product is named جيست.
 
-![The dashboard in Arabic, laid out from right to left](docs/screenshots/dashboard-ar.png)
+![The manager's dashboard in Arabic, laid out from right to left](docs/screenshots/dashboard-ar.png)
 
-*Screenshots use made-up sample data.*
+### By role
+
+The menu follows the signed-in user's role: Manager (everything), Receptionist (reserve, check in and out,
+payments, additions), Employee (additions only) and Guest (the booking app).
+
+| Online bookings wait for approval | A stay, its payments and bill additions |
+|---|---|
+| ![Approve or reject an online booking](docs/screenshots/approval-en.png) | ![Stay details with bill additions](docs/screenshots/stay-en.png) |
+
+![Payments by cash, card, bank transfer and other methods](docs/screenshots/payments-en.png)
+
+Employees add items to a guest's bill from a phone, and guests book their own stay:
+
+![Employee: adding a restaurant item to a guest's bill](docs/screenshots/employee-en.png)
+
+![Guest: choose a room, confirm, and see your stays](docs/screenshots/guest-en.png)
+
+![The same stay in Arabic](docs/screenshots/stay-ar.png)
+
+*Screenshots use made-up sample data (`scripts/seed_demo.py` in `../guest` creates a similar set).*
 
 ## Develop
 
