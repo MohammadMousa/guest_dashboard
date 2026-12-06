@@ -54,6 +54,11 @@ String errorText(AppLocalizations l, Object error) {
     'CANNOT_CHANGE_OWN_ACCESS' => l.errorOwnAccess,
     'VALIDATION_FAILED' => l.errorValidation,
     'NOT_FOUND' => l.errorNotFound,
+    'AWAITING_APPROVAL' => l.errorAwaitingApproval,
+    'SOLD_OUT' => l.errorSoldOut,
+    'NOT_IN_HOUSE' => l.errorNotInHouse,
+    'ALREADY_VOIDED' => l.errorAlreadyVoided,
+    'GUEST_ACCOUNT' => l.errorGuestAccount,
     _ => l.errorGeneric,
   };
 }

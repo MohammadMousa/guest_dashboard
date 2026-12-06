@@ -41,6 +41,9 @@ class _Board {
   /// Null for users who may not see guests.
   final Map<String, List<_Row>>? lists;
   final int linksToReview;
+
+  /// Online bookings the hotel has not approved yet.
+  final int awaiting;
   final HotelSettings settings;
   final List<RoomKey> keys;
 
@@ -58,6 +61,7 @@ class _Board {
     this.upcoming,
     this.lists,
     this.linksToReview,
+    this.awaiting,
     this.settings,
     this.keys,
     this.hour,
@@ -104,6 +108,7 @@ class _Board {
         ]),
       ),
       (j['paymentLinksToReview'] as int?) ?? 0,
+      (counts['awaitingApproval'] as int?) ?? 0,
       settings,
       [
         for (final r in (overview['rooms'] as List))
@@ -340,6 +345,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     (String, String)? quiet,
     String Function(_Row row)? detail,
     bool urgent = false,
+    bool awaiting = false,
   }) {
     final l = AppLocalizations.of(context);
     return Card(
@@ -447,7 +453,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               ),
                             ),
                             const SizedBox(height: 4),
-                            ReservationBadge(r.status),
+                            ReservationBadge(r.status, awaiting: awaiting),
                           ],
                         ),
                       ),
@@ -480,7 +486,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final panels =
         4 +
         (board.overdueArrivals > 0 ? 1 : 0) +
-        (board.overdueStays > 0 ? 1 : 0);
+        (board.overdueStays > 0 ? 1 : 0) +
+        (board.awaiting > 0 ? 1 : 0);
     return EvenGrid(
       columns: (width) => width >= 1080
           ? (panels == 4 ? 4 : 3)
@@ -488,6 +495,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ? 2
           : 1,
       children: [
+        if (board.awaiting > 0 && lists['awaitingApproval'] != null)
+          _panel(
+            l.listAwaiting,
+            lists['awaitingApproval']!,
+            count: board.awaiting,
+            detail: stay,
+            awaiting: true,
+          ),
         if (board.overdueArrivals > 0)
           _panel(
             l.overdueArrival,
@@ -581,6 +596,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             l.overdueArrivalsCount(board.overdueArrivals),
           if (board.overdueStays > 0) l.overdueStaysCount(board.overdueStays),
           if (board.linksToReview > 0) l.linksReviewCount(board.linksToReview),
+          if (board.awaiting > 0) l.awaitingCount(board.awaiting),
         ];
         return SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),

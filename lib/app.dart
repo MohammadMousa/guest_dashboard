@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'l10n/app_localizations.dart';
 import 'screens/app_shell.dart';
 import 'screens/login_screen.dart';
+import 'screens/portal/portal_screen.dart';
 import 'state/auth_state.dart';
 import 'state/locale_state.dart';
 import 'theme/brand.dart';
@@ -29,7 +30,11 @@ class GuestApp extends StatelessWidget {
           body: Center(child: CircularProgressIndicator()),
         ),
         AuthStatus.signedOut => const LoginScreen(),
-        AuthStatus.signedIn => const AppShell(),
+        // Guests who booked online get their own, phone-first app.
+        AuthStatus.signedIn =>
+          context.read<AuthState>().user?.role == 'GUEST'
+              ? const PortalScreen()
+              : const AppShell(),
         AuthStatus.unreachable => const _Unreachable(),
       },
     );

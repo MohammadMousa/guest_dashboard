@@ -11,7 +11,8 @@ import 'range_selector.dart';
 
 /// The server's financial report. Parsed while loading, so a bad reply shows as a load error.
 class FinancialReport {
-  final ({int total, int stays, int nights}) revenue;
+  final ({int total, int stays, int nights, int accommodation, int extras})
+  revenue;
   final ({int received, int refunded, int reversed, int net}) payments;
   final List<
     ({String method, int received, int refunded, int reversed, int net})
@@ -48,6 +49,10 @@ class FinancialReport {
         total: revenue['totalMinor'] as int,
         stays: revenue['stays'] as int,
         nights: revenue['nights'] as int,
+        accommodation:
+            (revenue['accommodationMinor'] as int?) ??
+            revenue['totalMinor'] as int,
+        extras: (revenue['extrasMinor'] as int?) ?? 0,
       ),
       (
         received: payments['receivedMinor'] as int,
@@ -156,6 +161,9 @@ class FinanceSummary extends StatelessWidget {
             l.revenueDetail(report.revenue.stays, report.revenue.nights),
             style: const TextStyle(color: Brand.muted, fontSize: 12.5),
           ),
+          const SizedBox(height: 8),
+          line(l.accommodation, report.revenue.accommodation),
+          line(l.extras, report.revenue.extras),
         ]),
         card(l.paymentsTitle, l.paymentsNote, [
           line(l.received, report.payments.received, color: Brand.sageText),

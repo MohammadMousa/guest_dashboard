@@ -7,6 +7,7 @@ import '../theme/brand.dart';
 import '../utils/error_text.dart';
 import '../widgets/brand_widgets.dart';
 import '../widgets/language_button.dart';
+import 'portal/sign_up_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -156,7 +157,17 @@ class _LoginScreenState extends State<LoginScreen> {
                                 )
                               : Text(l.signIn),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 4),
+                        TextButton(
+                          key: const Key('newGuest'),
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (_) => const SignUpScreen(),
+                            ),
+                          ),
+                          child: Text(l.signUpLink),
+                        ),
                         const LanguageButton(),
                       ],
                     ),

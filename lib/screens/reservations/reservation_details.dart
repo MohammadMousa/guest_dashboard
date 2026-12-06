@@ -5,8 +5,12 @@ import '../../l10n/app_localizations.dart';
 import '../../models.dart';
 import '../../state/auth_state.dart';
 import '../../utils/dates.dart';
+import '../../utils/error_text.dart';
 import '../../utils/money.dart';
 import '../../widgets/common.dart';
+import '../../widgets/badge.dart';
+import '../additions/add_charge_dialog.dart';
+import '../additions/charge_labels.dart';
 import '../payments/account_dialog.dart';
 import 'booking_screen.dart';
 import 'desk_dialogs.dart';
@@ -24,22 +28,65 @@ class _ReservationDetailsState extends State<ReservationDetails> {
   final _loader = GlobalKey<LoaderState<(Reservation, HotelSettings)>>();
   Reservation? _loaded;
   HotelSettings? _settings;
+  List<Charge> _charges = const [];
 
   Future<(Reservation, HotelSettings)> _load() async {
-    final api = context.read<AuthState>().api;
+    final auth = context.read<AuthState>();
+    final api = auth.api;
     final results = await Future.wait([
       api.getObject('/api/reservations/${widget.id}'),
       api.getObject('/api/settings'),
     ]);
     final reservation = Reservation.fromJson(results[0]);
     final settings = HotelSettings.fromJson(results[1]);
+    final charges = auth.user!.can('ADD_CHARGES')
+        ? (await api.getList(
+            '/api/charges?reservationId=${widget.id}',
+          )).map(Charge.fromJson).toList()
+        : const <Charge>[];
     if (mounted) {
       setState(() {
         _loaded = reservation;
         _settings = settings;
+        _charges = charges;
       });
     }
     return (reservation, settings);
+  }
+
+  Future<void> _approve(Reservation r) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await context.read<AuthState>().api.post(
+        '/api/reservations/${r.id}/approve',
+        {'version': r.version},
+      );
+      messenger.showSnackBar(
+        SnackBar(content: Text(l.bookingApproved(r.number))),
+      );
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(errorText(l, e))));
+    }
+    if (mounted) _loader.currentState?.reload();
+  }
+
+  Future<void> _addCharge(Reservation r, HotelSettings settings) => _desk(
+    AddChargeDialog(
+      reservationId: r.id,
+      roomNumber: r.roomNumber,
+      guestName: r.guestName,
+      settings: settings,
+    ),
+  );
+
+  Future<void> _void(Charge c) async {
+    await showDialog<Object>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => _VoidDialog(c),
+    );
+    if (mounted) _loader.currentState?.reload();
   }
 
   Future<void> _edit(Reservation r) async {
@@ -84,7 +131,8 @@ class _ReservationDetailsState extends State<ReservationDetails> {
       title: Text(r == null ? l.reservation : '${l.reservation} ${r.number}'),
       content: SizedBox(
         width: 460,
-        height: 520,
+        // Tall enough to show the bill additions too, but never taller than the window.
+        height: (MediaQuery.sizeOf(context).height - 200).clamp(420.0, 700.0),
         child: Loader<(Reservation, HotelSettings)>(
           key: _loader,
           load: _load,
@@ -114,10 +162,24 @@ class _ReservationDetailsState extends State<ReservationDetails> {
                 );
             return ListView(
               children: [
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: ReservationBadge(r.status),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    ReservationBadge(r.status, awaiting: r.awaitingApproval),
+                    if (r.source == 'ONLINE')
+                      StatusBadge(
+                        color: badgeBlue,
+                        icon: Icons.language,
+                        text: l.onlineBooking,
+                      ),
+                  ],
                 ),
+                if (r.awaitingApproval)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(l.approvalExplain),
+                  ),
                 const SizedBox(height: 8),
                 row(l.guest, r.guestName),
                 row(l.phone, r.guestPhone, ltr: true),
@@ -135,6 +197,8 @@ class _ReservationDetailsState extends State<ReservationDetails> {
                   row(l.chargedNights, '${r.chargedNights}'),
                   row(l.finalCharge, money(r.finalTotalMinor!), ltr: true),
                 ],
+                if (r.extrasMinor > 0)
+                  row(l.extras, money(r.extrasMinor), ltr: true),
                 // Money, and the way to the payments themselves.
                 if (context.read<AuthState>().user!.can('VIEW_PAYMENTS')) ...[
                   row(l.paid, money(r.paidMinor), ltr: true),
@@ -180,6 +244,40 @@ class _ReservationDetailsState extends State<ReservationDetails> {
                           : l.checkInTooLate,
                     ),
                   ),
+                if (_charges.isNotEmpty || r.status == 'CHECKED_IN') ...[
+                  const Divider(height: 24),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l.billAdditions,
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                      ),
+                      if (r.status == 'CHECKED_IN' &&
+                          context.read<AuthState>().user!.can('ADD_CHARGES'))
+                        TextButton.icon(
+                          icon: const Icon(Icons.add),
+                          label: Text(l.addCharge),
+                          onPressed: () => _addCharge(r, settings),
+                        ),
+                    ],
+                  ),
+                  for (final c in _charges)
+                    ChargeTile(
+                      charge: c,
+                      settings: settings,
+                      onVoid:
+                          r.status == 'CHECKED_IN' &&
+                              context.read<AuthState>().user!.can(
+                                'VOID_CHARGES',
+                              )
+                          ? () => _void(c)
+                          : null,
+                    ),
+                  const Divider(height: 24),
+                ],
+                if (r.approvedBy != null) row(l.approvedBy, r.approvedBy!),
                 if (r.notes != null) row(l.notes, r.notes!),
                 row(l.createdBy, r.createdBy),
                 if (r.cancelledBy != null) row(l.cancelledBy, r.cancelledBy!),
@@ -195,16 +293,30 @@ class _ReservationDetailsState extends State<ReservationDetails> {
           onPressed: () => Navigator.pop(context),
           child: Text(l.close),
         ),
-        if (canManage && r?.status == 'RESERVED') ...[
+        if (canManage && r != null && r.awaitingApproval) ...[
           OutlinedButton(
-            onPressed: () => _cancel(r!),
+            onPressed: () => _cancel(r),
+            child: Text(l.rejectBooking),
+          ),
+          FilledButton.icon(
+            icon: const Icon(Icons.verified_outlined),
+            onPressed: () => _approve(r),
+            label: Text(l.approveBooking),
+          ),
+        ],
+        if (canManage && r?.status == 'RESERVED' && !r!.awaitingApproval) ...[
+          OutlinedButton(
+            onPressed: () => _cancel(r),
             child: Text(l.cancelReservation),
           ),
-          OutlinedButton(onPressed: () => _edit(r!), child: Text(l.edit)),
+          OutlinedButton(onPressed: () => _edit(r), child: Text(l.edit)),
         ],
-        if (canDesk && r?.status == 'RESERVED' && settings != null)
+        if (canDesk &&
+            r?.status == 'RESERVED' &&
+            !r!.awaitingApproval &&
+            settings != null)
           FilledButton(
-            onPressed: r!.canCheckInOn(settings.today)
+            onPressed: r.canCheckInOn(settings.today)
                 ? () => _desk(
                     CheckInDialog(reservation: r, today: settings.today),
                   )
@@ -267,6 +379,46 @@ class _CancelDialogState extends State<_CancelDialog> {
           controller: _reason,
           maxLength: 500,
           decoration: InputDecoration(labelText: l.optional(l.cancelReason)),
+        ),
+      ],
+    );
+  }
+}
+
+class _VoidDialog extends StatefulWidget {
+  final Charge charge;
+  const _VoidDialog(this.charge);
+
+  @override
+  State<_VoidDialog> createState() => _VoidDialogState();
+}
+
+class _VoidDialogState extends State<_VoidDialog> {
+  final _reason = TextEditingController();
+
+  @override
+  void dispose() {
+    _reason.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return FormDialog(
+      title: l.voidChargeTitle,
+      saveLabel: l.voidCharge,
+      onSave: () => context.read<AuthState>().api.post(
+        '/api/charges/${widget.charge.id}/void',
+        {'reason': _reason.text.trim()},
+      ),
+      fields: (_) => [
+        Text(widget.charge.description),
+        TextFormField(
+          controller: _reason,
+          maxLength: 500,
+          validator: (v) => (v ?? '').trim().isEmpty ? l.required : null,
+          decoration: InputDecoration(labelText: l.voidReason),
         ),
       ],
     );

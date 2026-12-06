@@ -140,6 +140,14 @@ class Reservation {
   /// Negative if money is owed back to the guest.
   final int balanceMinor;
 
+  /// Room service, laundry and other additions; included in the balance.
+  final int extrasMinor;
+
+  /// DESK or ONLINE; an online booking waits for approval (PENDING) until approved or paid.
+  final String source;
+  final String? approval;
+  final String? approvedBy;
+
   Reservation.fromJson(Map<String, dynamic> j)
     : id = j['id'] as int,
       number = j['reservationNumber'] as String,
@@ -166,7 +174,13 @@ class Reservation {
       chargedNights = (j['stayed'] as Map?)?['chargedNights'] as int?,
       finalTotalMinor = (j['stayed'] as Map?)?['finalTotalMinor'] as int?,
       paidMinor = (j['money'] as Map)['paidMinor'] as int,
-      balanceMinor = (j['money'] as Map)['balanceMinor'] as int;
+      balanceMinor = (j['money'] as Map)['balanceMinor'] as int,
+      extrasMinor = ((j['money'] as Map)['extrasMinor'] as int?) ?? 0,
+      source = (j['source'] as String?) ?? 'DESK',
+      approval = j['approval'] as String?,
+      approvedBy = j['approvedBy'] as String?;
+
+  bool get awaitingApproval => status == 'RESERVED' && approval == 'PENDING';
 
   /// Still checked in after the check-out date.
   bool stayOverdue(DateTime today) =>

@@ -26,7 +26,7 @@
   "navPayments": "Payments",
   "navReports": "Reports",
   "navSettings": "Settings",
-  "roleAdmin": "Admin",
+  "roleAdmin": "Manager",
   "roleReceptionist": "Receptionist",
   "roleViewer": "Viewer",
   "errorInvalidCredentials": "Wrong username or password.",
@@ -819,7 +819,7 @@
   "greetAfternoon": "Good afternoon,",
   "greetEvening": "Good evening,",
   "greetAny": "Hello,",
-  "welcomeBack": "welcome\u00a0back.",
+  "welcomeBack": "welcome back.",
   "occupancyTonight": "Occupancy now",
   "keyRack": "The key rack",
   "keyRackNote": "Every room at a glance",
@@ -868,6 +868,239 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "roleEmployee": "Employee",
+  "roleGuest": "Guest",
+  "navAdditions": "Additions",
+  "additionsTitle": "Add to a guest's bill",
+  "additionsNote": "Tap a room to add room service, laundry and more",
+  "inHouseHeading": "Guests staying now",
+  "noInHouse": "No guests are staying right now.",
+  "todaysAdditions": "Today's additions",
+  "noAdditionsToday": "Nothing added today yet.",
+  "addCharge": "Add charge",
+  "addChargeTo": "Room {room} · {guest}",
+  "@addChargeTo": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      },
+      "guest": {
+        "type": "String"
+      }
+    }
+  },
+  "chargeCategory": "Category",
+  "chargeDescription": "Description",
+  "chargeQuantity": "Quantity",
+  "chargeUnitPrice": "Unit price",
+  "chargeTotal": "Total: {amount}",
+  "@chargeTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "chargeAdded": "Added to room {room}'s bill",
+  "@chargeAdded": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "extras": "Extras",
+  "extrasSoFar": "Extras so far: {amount}",
+  "@extrasSoFar": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billAdditions": "Bill additions",
+  "voidCharge": "Void",
+  "voidChargeTitle": "Void this charge",
+  "voidReason": "Reason",
+  "voided": "Voided",
+  "catROOM_SERVICE": "Room service",
+  "catRESTAURANT": "Restaurant",
+  "catMINIBAR": "Minibar",
+  "catLAUNDRY": "Laundry",
+  "catSPA": "Spa",
+  "catTRANSPORT": "Transport",
+  "catOTHER": "Other",
+  "nightsLeft": "Leaves {date}",
+  "@nightsLeft": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accommodation": "Accommodation",
+  "awaitingApproval": "Awaiting approval",
+  "approveBooking": "Approve",
+  "rejectBooking": "Reject",
+  "bookingApproved": "Booking {number} approved",
+  "@bookingApproved": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineBooking": "Online booking",
+  "approvedBy": "Approved by",
+  "awaitingCount": "Online bookings to approve: {count}",
+  "@awaitingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listAwaiting": "Online bookings to approve",
+  "approvalExplain": "Booked online by the guest. Approve it, or reject it with a reason. A booking paid in full is approved on its own.",
+  "haveAccount": "Already have an account? Sign in",
+  "createAccount": "Create account",
+  "signUpTitle": "Book your stay",
+  "signUpNote": "Create your guest account to book online",
+  "portalHello": "Welcome, {name}",
+  "@portalHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "portalHero": "Your stay, beautifully simple.",
+  "portalTabBook": "Book",
+  "portalTabStays": "My stays",
+  "portalTabAccount": "Account",
+  "whenStaying": "When are you staying?",
+  "findRooms": "Find rooms",
+  "roomsFor": "{count, plural, =1{1 night} other{{count} nights}} · {from} → {to}",
+  "@roomsFor": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "perNight": "{amount} / night",
+  "@perNight": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sleeps": "{count, plural, =1{1 guest} other{Up to {count} guests}}",
+  "@sleeps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "roomsLeft": "{count, plural, =1{Only 1 left} other{{count} available}}",
+  "@roomsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "totalFor": "Total {amount}",
+  "@totalFor": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bookNow": "Book now",
+  "noOffers": "No rooms are free for these dates. Try other dates.",
+  "specialRequests": "Special requests",
+  "bookingSent": "Booking {number} sent. The hotel will confirm it shortly.",
+  "@bookingSent": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "payAtHotel": "Pay at the hotel, by cash, card or bank transfer.",
+  "noStays": "No bookings yet. Your stays will appear here.",
+  "confirmed": "Confirmed",
+  "cancelMyBooking": "Cancel booking",
+  "cancelMyBookingAsk": "Cancel booking {number}?",
+  "@cancelMyBookingAsk": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "upcomingStays": "Upcoming",
+  "pastStays": "Past stays",
+  "youPaid": "Paid {amount}",
+  "@youPaid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "toPay": "To pay {amount}",
+  "@toPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "errorAwaitingApproval": "Approve this online booking before checking in.",
+  "errorSoldOut": "That room was just taken. Choose another.",
+  "errorNotInHouse": "Charges can be added only while the guest is staying.",
+  "errorAlreadyVoided": "This charge is already voided.",
+  "errorGuestAccount": "Guest accounts are opened by the guests themselves.",
+  "presetClubSandwich": "Club sandwich",
+  "presetBreakfastInRoom": "Breakfast in room",
+  "presetCoffeeDates": "Arabic coffee & dates",
+  "presetDinnerBuffet": "Dinner buffet",
+  "presetLunchSet": "Lunch set menu",
+  "presetKidsMeal": "Kids meal",
+  "presetSoftDrink": "Soft drink",
+  "presetWater": "Mineral water",
+  "presetSnacks": "Snacks",
+  "presetPressing": "Shirt pressing",
+  "presetDryCleaning": "Suit dry cleaning",
+  "presetWashFold": "Wash & fold",
+  "presetMassage": "Massage, 60 min",
+  "presetHammam": "Moroccan hammam",
+  "presetAirport": "Airport transfer",
+  "presetCityTour": "City tour",
+  "presetLateCheckout": "Late check-out",
+  "presetExtraBed": "Extra bed",
+  "quickPicks": "Quick picks",
+  "signUpLink": "New guest? Create an account",
+  "portalConfirmTitle": "Confirm your booking",
+  "chargeBy": "By {name}",
+  "@chargeBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
       }
     }
   }

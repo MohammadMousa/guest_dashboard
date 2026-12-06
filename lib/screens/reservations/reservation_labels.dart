@@ -20,10 +20,20 @@ String reservationStatusText(AppLocalizations l, String status) =>
 
 class ReservationBadge extends StatelessWidget {
   final String status;
-  const ReservationBadge(this.status, {super.key});
+
+  /// An online booking the hotel has not approved yet.
+  final bool awaiting;
+  const ReservationBadge(this.status, {super.key, this.awaiting = false});
 
   @override
   Widget build(BuildContext context) {
+    if (awaiting) {
+      return StatusBadge(
+        color: badgeAmber,
+        icon: Icons.hourglass_top,
+        text: AppLocalizations.of(context).awaitingApproval,
+      );
+    }
     final (color, icon) = switch (status) {
       'RESERVED' => (badgeBlue, Icons.event_available_outlined),
       'CHECKED_IN' => (badgeGreen, Icons.login),

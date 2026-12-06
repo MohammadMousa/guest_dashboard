@@ -38,6 +38,9 @@ class _ReservationsScreenState extends State<ReservationsScreen> {
   String _status = '';
   int _page = 0;
 
+  /// A filter choice of its own: online bookings the hotel has not approved yet.
+  static const _awaiting = 'AWAITING';
+
   @override
   void dispose() {
     _debounce?.cancel();
@@ -49,7 +52,8 @@ class _ReservationsScreenState extends State<ReservationsScreen> {
     final query = Uri(
       queryParameters: {
         'q': _query,
-        if (_status.isNotEmpty) 'status': _status,
+        if (_status == _awaiting) 'awaitingApproval': 'true',
+        if (_status.isNotEmpty && _status != _awaiting) 'status': _status,
         'page': '$_page',
       },
     ).query;
@@ -111,7 +115,7 @@ class _ReservationsScreenState extends State<ReservationsScreen> {
       child: Text(r.guestName, maxLines: 2, overflow: TextOverflow.ellipsis),
     );
     Widget status(Reservation r) => stacked([
-      ReservationBadge(r.status),
+      ReservationBadge(r.status, awaiting: r.awaitingApproval),
       if (r.stayOverdue(data.settings.today)) ...[
         const SizedBox(height: 4),
         StatusBadge(
@@ -229,6 +233,10 @@ class _ReservationsScreenState extends State<ReservationsScreen> {
                   },
                   dropdownMenuEntries: [
                     DropdownMenuEntry(value: '', label: l.all),
+                    DropdownMenuEntry(
+                      value: _awaiting,
+                      label: l.awaitingApproval,
+                    ),
                     for (final s in reservationStatuses)
                       DropdownMenuEntry(
                         value: s,

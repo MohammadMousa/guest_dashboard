@@ -215,6 +215,8 @@ class _CheckOutDialogState extends State<CheckOutDialog> {
           row(l.agreedRate, money(quote['nightlyRateMinor'] as int)),
           const Divider(),
           row(l.finalCharge, money(quote['finalTotalMinor'] as int)),
+          if (((quote['extrasMinor'] as int?) ?? 0) > 0)
+            row(l.extras, money(quote['extrasMinor'] as int)),
           if (quote['early'] == true) Text(l.earlyNote),
           if (quote['overdue'] == true)
             Text(

@@ -41,12 +41,24 @@ class AuthState extends ChangeNotifier {
   Future<void> signIn(String username, String password) async {
     api.token = null;
     final result = await api.login(username, password);
-    api.token = result.token;
-    _user = result.user;
-    await (await SharedPreferences.getInstance()).setString(
-      _tokenKey,
-      result.token,
+    await _signedIn(result.token, result.user);
+  }
+
+  /// Opens a guest account and signs the guest in.
+  Future<void> signUp(Map<String, String> details) async {
+    api.token = null;
+    final json =
+        await api.post('/api/auth/sign-up', details) as Map<String, dynamic>;
+    await _signedIn(
+      json['token'] as String,
+      Profile.fromJson(json['user'] as Map<String, dynamic>),
     );
+  }
+
+  Future<void> _signedIn(String token, Profile user) async {
+    api.token = token;
+    _user = user;
+    await (await SharedPreferences.getInstance()).setString(_tokenKey, token);
     _status = AuthStatus.signedIn;
     notifyListeners();
   }

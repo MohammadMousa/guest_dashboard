@@ -9,6 +9,7 @@ import '../widgets/brand_widgets.dart';
 import '../widgets/change_password_dialog.dart';
 import '../widgets/language_button.dart';
 import '../utils/role_text.dart';
+import 'additions/additions_screen.dart';
 import 'dashboard/dashboard_screen.dart';
 import 'guests/guests_screen.dart';
 import 'reports/reports_screen.dart';
@@ -19,6 +20,8 @@ import 'settings/settings_screen.dart';
 
 enum Section {
   dashboard(Icons.dashboard_outlined, 'VIEW_OPERATIONS'),
+  // Any member of staff: add room service, laundry and other extras to a guest's bill.
+  additions(Icons.room_service_outlined, 'ADD_CHARGES'),
   rooms(Icons.meeting_room_outlined, 'VIEW_OPERATIONS'),
   // Reservations show guests and money; viewers use Rooms → Availability.
   reservations(Icons.event_note_outlined, 'VIEW_GUESTS'),
@@ -33,6 +36,7 @@ enum Section {
 
   String title(AppLocalizations l) => switch (this) {
     dashboard => l.navDashboard,
+    additions => l.navAdditions,
     rooms => l.navRooms,
     reservations => l.navReservations,
     guests => l.navGuests,
@@ -53,10 +57,11 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell> {
-  Section _section = Section.dashboard;
+  Section? _chosen;
 
-  Widget _page() => switch (_section) {
+  Widget _page(Section section) => switch (section) {
     Section.dashboard => const DashboardScreen(),
+    Section.additions => const AdditionsScreen(),
     Section.rooms => const RoomsSection(),
     Section.reservations => const ReservationsScreen(),
     Section.guests => const GuestsScreen(),
@@ -70,6 +75,8 @@ class _AppShellState extends State<AppShell> {
     final l = AppLocalizations.of(context);
     final user = context.watch<AuthState>().user!;
     final sections = Section.visibleTo(user);
+    // An employee, for one, has no dashboard: start on the first section they can open.
+    final current = sections.contains(_chosen) ? _chosen! : sections.first;
     final wide = MediaQuery.sizeOf(context).width >= 900;
     final role = roleText(l, user.role);
 
@@ -98,11 +105,11 @@ class _AppShellState extends State<AppShell> {
     // A sidebar on wide screens, a drawer on narrow ones (portrait tablets).
     Widget sidebar({required bool inDrawer}) => _Sidebar(
       sections: sections,
-      selected: _section,
+      selected: current,
       userName: user.fullName,
       role: role,
       onSelected: (s) {
-        setState(() => _section = s);
+        setState(() => _chosen = s);
         if (inDrawer) Navigator.pop(context);
       },
     );
@@ -143,7 +150,7 @@ class _AppShellState extends State<AppShell> {
                               child: Text(
                                 Brand.caps(
                                   context,
-                                  '${l.frontDesk} · ${_section.title(l)}',
+                                  '${l.frontDesk} · ${current.title(l)}',
                                 ),
                                 style: Brand.overline(context),
                               ),
@@ -153,13 +160,13 @@ class _AppShellState extends State<AppShell> {
                           ],
                         ),
                       ),
-                      Expanded(child: _page()),
+                      Expanded(child: _page(current)),
                     ],
                   ),
                 ),
               ],
             )
-          : _page(),
+          : _page(current),
     );
   }
 }
