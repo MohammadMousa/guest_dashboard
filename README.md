@@ -20,15 +20,9 @@ payments, additions), Employee (additions only) and Guest (the booking app).
 |---|---|
 | ![Approve or reject an online booking](docs/screenshots/approval-en.png) | ![Stay details with bill additions](docs/screenshots/stay-en.png) |
 
-![Payments by cash, card, bank transfer and other methods](docs/screenshots/payments-en.png)
-
-Employees add items to a guest's bill from a phone, and guests book their own stay:
-
 ![Employee: adding a restaurant item to a guest's bill](docs/screenshots/employee-en.png)
 
 ![Guest: choose a room, confirm, and see your stays](docs/screenshots/guest-en.png)
-
-![The same stay in Arabic](docs/screenshots/stay-ar.png)
 
 *Screenshots use made-up sample data (`scripts/seed_demo.py` in `../guest` creates a similar set).*
 
@@ -64,15 +58,8 @@ reservation history) and Settings (hotel details and users). Payments lists all 
 returned; a reservation's payments (including online links and QR codes) open from its details.
 Gateways are switched on under Settings. The Dashboard shows today at the
 hotel (money only for users with the reports permission), and Reports shows revenue, payments and
-balances.
-
-### Reports
-
-![Reports: revenue, payments and balances, with payments by method and by day](docs/screenshots/reports-en.png)
-
-### Rooms
-
-![The room list in Arabic, with room type, capacity, nightly rate and condition](docs/screenshots/rooms-ar.png)
+balances. Additions (staff) adds items to an in-house guest's bill, and guests use a separate
+booking app after signing in.
 
 ## Build
 
